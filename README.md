@@ -6,10 +6,18 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@eyelevenhq/eyeguard"><img alt="EyeGuard JavaScript SDK version on npm" src="https://img.shields.io/npm/v/@eyelevenhq/eyeguard?logo=npm&amp;logoColor=white&amp;color=CB3837" /></a>
+</p>
+
+```sh
+npm install @eyelevenhq/eyeguard
+```
+
+<p align="center">
   <a href="https://eyeguard.dev/">Try the demo</a> ·
   <a href="docs/eyeguard-flow.svg">Static diagram</a> ·
   <a href="https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg">Add to Chrome</a> ·
-  <a href="https://www.npmjs.com/package/@eyelevenhq/eyeguard">JavaScript SDK on npm</a> ·
+  <a href="#mask-and-restore-text-in-nodejs">Node.js example</a> ·
   <a href="https://ext.eyeleven.com/eyeguard/privacy">Privacy</a> ·
   <a href="https://eyeleven.org/">Eyeleven Open Source</a>
 </p>
