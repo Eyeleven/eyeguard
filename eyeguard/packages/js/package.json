@@ -38,9 +38,14 @@
   "types": "./dist/types/src/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/types/src/index.d.ts",
-      "import": "./dist/esm/src/index.js",
-      "require": "./dist/cjs/index.js",
+      "import": {
+        "types": "./dist/types/src/index.d.ts",
+        "default": "./dist/esm/src/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      },
       "default": "./dist/esm/src/index.js"
     },
     "./package.json": "./package.json"
@@ -56,7 +61,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && tsc -p tsconfig.json --outDir .test-dist && node --test .test-dist/tests/eyeguard.test.js",
+    "test": "npm run build && tsc --noEmit --strict --target ES2022 --module Node16 tests/consumer.cts && tsc -p tsconfig.json --outDir .test-dist && node --test .test-dist/tests/eyeguard.test.js",
     "bench": "npm run build && tsc -p tsconfig.json --outDir .test-dist && node .test-dist/bench/benchmark.js",
     "prepublishOnly": "npm test && npm run bench"
   },
