@@ -111,6 +111,8 @@ Remove the direct entry if you want all calls to that server to pass through the
 
 ## Explore and verify
 
+[Download the v1.2.1 source archives](https://github.com/Eyeleven/eyeguard/releases/tag/v1.2.1) for the extension, SDKs and MCP proxy. Compare each ZIP’s SHA-256 checksum with its entry in `SHA256SUMS.txt` on the release page.
+
 | Directory | Contents |
 | --- | --- |
 | [eyeguard-extension](eyeguard-extension/) | Manifest V3 extension, dashboard and privacy details |
