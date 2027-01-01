@@ -22,9 +22,8 @@
     <symbol id="bin" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></symbol>
   </svg>
   <header>
-    <img src="icons/128.png" width="36" height="36" alt="">
-    <h1>EyeGuard</h1>
-    <small><svg><use href="#lock"/></svg>100% local<span> · Zero servers</span></small>
+    <h1><img src="icons/EyeGuard-Compact-Dark.svg" width="132" height="36" alt="EyeGuard by Eyeleven"></h1>
+    <small><svg><use href="#lock"/></svg>Local only</small>
     <button id="expand" type="button">Full size <svg><use href="#open"/></svg></button>
     <button id="return-chat" type="button" hidden>Return to chat <svg><use href="#open"/></svg></button>
   </header>
@@ -41,27 +40,11 @@
   </div>
   <main>
     <section class="restore-panel" aria-labelledby="restore">
-      <div class="seal full" aria-hidden="true">
-        <svg viewBox="0 0 220 220">
-          <g fill="none" stroke="currentColor">
-            <circle cx="110" cy="110" r="104" opacity=".17"/>
-            <circle cx="110" cy="110" r="91" stroke-dasharray="1 5" stroke-width="5" opacity=".38"/>
-            <circle cx="110" cy="110" r="76" opacity=".29"/>
-            <circle cx="110" cy="110" r="60" opacity=".18"/>
-            <path d="M110 6A104 104 0 0 1 200 58M34 110A76 76 0 0 0 110 186" stroke-width="2"/>
-          </g>
-          <g fill="currentColor"><circle cx="110" cy="6" r="3"/><circle cx="34" cy="110" r="3"/><circle cx="200" cy="58" r="2"/></g>
-          <path d="M110 60Q130 73 151 76V108Q151 139 110 160Q69 139 69 108V76Q90 73 110 60Z" fill="#103b37" stroke="currentColor" stroke-width="2.5"/>
-          <path d="M83 106Q110 73 137 106Q110 139 83 106Z" fill="none" stroke="currentColor" stroke-width="3.5"/>
-          <circle cx="110" cy="106" r="8" fill="currentColor"/>
-          <path d="M91 106h38" stroke="#103b37" stroke-width="4"/>
-        </svg>
-      </div>
-      <span class="panel-kicker full"><svg><use href="#lock"/></svg> On this device</span>
-      <h2 id="restore">Private preview</h2>
-      <p>Mask sensitive text in your draft. Reveal originals here while the chat keeps the placeholders.</p>
+      <img class="seal" src="icons/aegis.webp" alt="">
+      <h2 id="restore">Mask your draft</h2>
+      <p>Replace sensitive details with placeholders. Preview originals here for 60 seconds.</p>
       <div class="actions primary">
-        <button id="mask" type="button"><svg><use href="#lock"/></svg>Mask Now</button>
+        <button id="mask" type="button"><svg><use href="#lock"/></svg>Mask now</button>
         <button id="draft-preview" type="button"><svg><use href="#eye"/></svg>Reveal draft</button>
         <button id="preview" type="button"><svg><use href="#chat"/></svg>Restore reply</button>
       </div>
@@ -70,7 +53,7 @@
       <div id="restored" aria-label="Private preview"></div>
       <div class="memory-tools">
         <div class="row">
-          <span>Saved for up to 30 min</span>
+          <span>In memory for up to 30 min</span>
           <button id="clear" type="button" aria-expanded="false" aria-controls="clear-confirm"><svg><use href="#bin"/></svg>Clear saved values</button>
         </div>
         <div id="clear-confirm" hidden>
@@ -128,11 +111,17 @@
       <a href="https://eyenigma.app/" target="_blank" rel="noopener noreferrer">Explore EyeNigma <svg><use href="#open"/></svg></a>
     </div>
   </aside>
-  <aside class="team">
+  <aside class="team full">
     <h2>Using AI across a team<span class="full"> or company</span>?</h2>
-    <p class="full">Eyeleven builds governed AI workforces, multi-model gateways, and custom compliance guardrails.</p>
+    <p>Explore how Eyeleven helps teams manage access to AI Forces.</p>
     <a href="https://eyeleven.com" target="_blank" rel="noopener noreferrer">Explore Eyeleven OS <svg><use href="#open"/></svg></a>
   </aside>
+  <nav aria-label="EyeGuard policies">
+    <a href="https://eyeleven.com/legal/eyeguard/extension-privacy" target="_blank" rel="noopener noreferrer">Privacy</a>
+    <a href="https://eyeleven.com/legal/eyeguard/deletion" target="_blank" rel="noopener noreferrer">Data deletion</a>
+    <a href="https://eyeleven.com/legal/eyeguard/extension-license" target="_blank" rel="noopener noreferrer">Extension terms</a>
+    <a href="https://github.com/Eyeleven/eyeguard" target="_blank" rel="noopener noreferrer">Source <svg><use href="#open"/></svg></a>
+  </nav>
   </footer>
 </body>
 </html>

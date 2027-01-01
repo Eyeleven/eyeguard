@@ -2,9 +2,22 @@
 
 EyeGuard helps you replace sensitive values with placeholders before sharing prompts or tool output with AI services. Choose a browser extension, an SDK for your app, or a local MCP proxy.
 
-[Project site](https://eyeleven.org/) · [Interactive demos](https://eyeguard.dev/) · [Chrome Web Store](https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg) · [Privacy](https://ext.eyeleven.com/eyeguard/privacy)
+[Project site](https://eyeleven.org/) · [Interactive demos](https://eyeguard.dev/) · [Chrome Web Store](https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg) · [Extension privacy](https://eyeleven.com/legal/eyeguard/extension-privacy) · [All EyeGuard policies](https://eyeleven.com/legal/eyeguard)
 
 The extension masks drafts on request. A website may see text as you type. Review results before sending, and test with fictional examples. Pattern matching can miss sensitive values.
+
+## What masking looks like
+
+In a supported chat, type a fictional address and select **Mask now**. The draft changes in place. **Reveal draft** shows the original only inside EyeGuard.
+
+```text
+Before    Send the notes to sam@example.test
+After     Send the notes to [EMAIL_1_0123456789abcdef]
+```
+
+The suffix varies. The example shows the format of a browser placeholder.
+
+![EyeGuard dashboard with two masked items and a private preview of a fictional reply](docs/eyeguard-dashboard.png)
 
 ## Install from source
 
@@ -23,12 +36,33 @@ node eyeguard-mcp/dist/cli.js --help
 
 For the browser extension, use the store link above or load `eyeguard-extension` unpacked from `chrome://extensions` in developer mode.
 
+## Connect a local MCP server
+
+After the build above, add this entry to your Claude Desktop or Cursor MCP configuration. Replace both paths with absolute paths on your machine. The second path points to a trusted local Node.js stdio server that you already use. Restart your client and test with fictional data.
+
+```json
+{
+  "mcpServers": {
+    "eyeguard": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/eyeguard-mcp/dist/cli.js",
+        "--mode", "mask", "--",
+        "node", "/absolute/path/to/your-server.js"
+      ]
+    }
+  }
+}
+```
+
+The proxy masks supported tool responses. The server still runs with its own permissions. Read the [proxy guide](eyeguard-mcp/) and [deployment notice](https://eyeleven.com/legal/eyeguard/mcp) before using it with sensitive tools.
+
 ## Source map
 
 | Project | Contents |
 | --- | --- |
-| [Browser extension](eyeguard-extension/) | Manifest V3 extension 1.2.1, installation instructions and privacy details |
-| [SDK](eyeguard/) | TypeScript, JavaScript and Python packages, with tests and benchmarks |
+| [Browser extension](eyeguard-extension/) | Manifest V3 extension 1.2.2, installation instructions and privacy details |
+| [SDK](eyeguard/) | TypeScript, JavaScript and Python packages, with tests, benchmarks and an [integration notice](https://eyeleven.com/legal/eyeguard/sdk) |
 | [MCP proxy](eyeguard-mcp/) | Local proxy, policy configuration and tests |
 | [Website](sites/eyeguard.dev/) | The `eyeguard.dev` export from Eyeleven Studio 1.1.2 |
 | [Local playground](eyeguard-pages/) | Standalone preview, source and build instructions |

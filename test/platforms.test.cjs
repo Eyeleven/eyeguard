@@ -9,11 +9,11 @@ const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "../eyeguard-ex
 const ok = (url) => assert.ok(get(url), `should accept ${url}`)
 const no = (url) => assert.equal(get(url), undefined, `should reject ${url}`)
 
-test("extension metadata and host scopes match EyeGuard 1.2.1", () => {
+test("extension metadata and host scopes match EyeGuard 1.2.2", () => {
   assert.equal(manifest.manifest_version, 3)
   assert.equal(manifest.name, "EyeGuard | AI Data Leak Blocker & PII Masker")
   assert.equal(manifest.short_name, "EyeGuard")
-  assert.equal(manifest.version, "1.2.1")
+  assert.equal(manifest.version, "1.2.2")
   assert.deepEqual(manifest.permissions, ["storage"])
   const hosts = manifest.host_permissions.map(pattern => new URL(pattern.replace(/\*$/, "")).hostname)
   assert.deepEqual([...new Set(hosts)].sort(), [

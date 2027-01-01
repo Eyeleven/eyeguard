@@ -96,6 +96,7 @@ const extensionGuide = `<div class="guide">
   <div><a href="https://www.youtube.com/watch?v=0IFVBjFWLGQ" ${external}>${icon('play')}Watch demo</a>
     <a href="https://www.youtube.com/watch?v=HhbrgjdRTdc" ${external} lang="es" hreflang="es">Ver en español</a></div>
 </div>`;
+const legal = 'https://eyeleven.com/legal/eyeguard';
 const products = {
   extension:{
     audience:'For AI chats', benefit:'Mask emails, API keys, and client names in Chrome before you send a message.',
@@ -117,7 +118,7 @@ const products = {
       ['Which AI platforms are supported?','EyeGuard supports 15 platforms, including ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Mistral, Copilot, Google AI Studio, Google AI Mode, NotebookLM, Qwen, Poe, OpenRouter, and EyeNigma. It stays inactive on ordinary search pages.'],
       ['Does EyeGuard stop a message from being sent?','No. Masking is manual. EyeGuard never sends a message or disables Send. Sites can read what you type or paste before you mask it, so remove confidential information before entering it. Detection can miss details. Always review the draft.'],
       ['How long are original values available?','The temporary mapping belongs to one tab and expires within 30 minutes. Choose Clear saved values in the popup to forget the originals sooner.'],
-      ['Where does EyeGuard store my settings?',`Settings, blocklist terms, and aggregate counts stay in your browser. Keep secrets out of your blocklist. Read the <a href="https://ext.eyeleven.com/eyeguard/privacy" ${external}>EyeGuard privacy policy</a> for details.`]
+      ['Where does EyeGuard store my settings?',`Settings, blocklist terms, and aggregate counts stay in your browser. Keep secrets out of your blocklist. Read the <a href="${legal}/extension-privacy" ${external}>EyeGuard privacy policy</a> for details.`]
     ]
   },
   mcp:{
@@ -175,7 +176,8 @@ const pages = {
   sdk:{name:'SDK',href:'sdk.html',script:'engine'}
 };
 const productList = Object.entries(pages);
-const privacyLink = `<a href="https://ext.eyeleven.com/eyeguard/privacy" ${external}>Extension privacy policy</a>`;
+const privacyLink = `<a href="${legal}/extension-privacy" ${external}>Extension privacy policy</a>`;
+const github = `<a href="https://github.com/Eyeleven/eyeguard" ${external}>GitHub ↗</a>`;
 const chip = '<div class="chip" aria-hidden="true"></div>';
 const hardware = `<button type="button" class="privacy-switch" role="switch" aria-label="Mask the sample email" aria-checked="true" aria-describedby="sample-caption">
   <span class="housing">
@@ -235,7 +237,7 @@ function layout(key,title,description,action,content) {
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
   ${logo}
-  <nav id="nav" class="main-links" aria-label="Main">${switcher}${links}${action}</nav>
+  <nav id="nav" class="main-links" aria-label="Main">${switcher}${links}${github}${action}</nav>
   <div class="bar-actions">
     <button class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark theme" type="button">${icon('sun')}${icon('moon')}</button>
     ${action}
@@ -247,10 +249,10 @@ function layout(key,title,description,action,content) {
   <div class="wrap footer-links">
     <div>${logo}<p>Local privacy tools for AI chats, agents, and apps.</p></div>
     <div class="related"><h3>Products</h3>${productList.map(([,page])=>`<a href="${page.href}">EyeGuard ${page.name}</a>`).join('')}</div>
-    <div><h3>Resources</h3><a href="index.html#demo">Playground</a><a href="mcp.html#start">MCP quickstart</a><a href="sdk.html#start">SDK quickstart</a></div>
+    <div><h3>Resources</h3><a href="index.html#demo">Playground</a><a href="mcp.html#start">MCP quickstart</a><a href="sdk.html#start">SDK quickstart</a><a href="${legal}/website-privacy" ${external}>Website privacy</a></div>
     <div><h3>Eyeleven</h3><a href="https://eyeleven.com" ${external}>Eyeleven OS ${icon('arrow')}</a>${privacyLink}<a href="https://www.youtube.com/@eyelevenhq" ${external}>YouTube ${icon('arrow')}</a></div>
   </div>
-  <div class="wrap end"><span>© 2026 Eyeleven Inc.</span><a href="#overview">Back to top ${icon('arrow')}</a></div>
+  <div class="wrap end"><span>© 2027 Eyeleven Inc.</span><a href="#overview">Back to top ${icon('arrow')}</a></div>
 </footer>
 </body></html>`);
 }
@@ -280,7 +282,7 @@ for (const [key, data] of Object.entries(products)) {
   </div></section>
   <section class="wrap section split" id="start">
     <div><small>Quickstart</small><h2>${extension?'Get started in Chrome.':'Run it locally.'}</h2><p>${data.startText}</p>${action}
-    ${extension?`<a class="privacy" href="https://ext.eyeleven.com/eyeguard/privacy" ${external}>Privacy policy</a>`:''}</div>
+    <a class="privacy" href="${legal}/${extension?'extension-privacy':key}" ${external}>${extension?'Extension privacy':sdk?'SDK integration notice':'MCP deployment notice'}</a></div>
     ${extension?extensionGuide:`<div class="terminal">
       <div class="toolbar">${controls(sdk?['JavaScript','Python']:['Mock server','Filesystem'],'Setup example')}
       <button id="copy" aria-label="Copy commands">${icon('copy')}<span>Copy</span></button></div>
@@ -336,7 +338,7 @@ layout('home','EyeGuard by Eyeleven — Local privacy for AI chats, agents and a
     ['Which EyeGuard product should I start with?','Use the Extension for web chats in Chrome. Choose MCP to filter tool calls from an AI agent. Use the SDK to build masking into a JavaScript, TypeScript, or Python app. Each works independently.'],
     ['Do I need an EyeGuard account?','No. All three tools work locally without an EyeGuard account. Your AI provider may require its own sign-in.'],
     ['Does masking catch everything?',`No. Pattern matching can miss unusual formats. Review the result before sharing. A chat website can read a draft as you type, so remove confidential information before entering it. See the ${privacyLink}.`],
-    ['Can I inspect the source?','Yes. The SDK and MCP proxy are available under the MIT license. Download the <a href="eyeguard.zip" download>SDK source</a> or <a href="eyeguard-mcp.zip" download>MCP source</a>. Both archives include tests and setup instructions.']
+    ['Can I inspect the source?',`Yes. Read the MIT-licensed source for the extension, SDKs and MCP proxy on ${github}. You can also download the <a href="eyeguard.zip" download>SDK source</a> or <a href="eyeguard-mcp.zip" download>MCP source</a>.`]
   ])}
   <aside class="wrap enterprise"><div><small>For teams</small><h2>Managing AI across a team?</h2>
     <p>Explore centralized policies, access controls, and audit trails with Eyeleven OS.</p></div>
