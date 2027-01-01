@@ -1,24 +1,32 @@
 name: Check EyeGuard
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - run: node --test test/*.test.cjs
-      - run: python -m unittest discover -s tests
+      - name: Test the extension
+        run: node --test test/*.test.cjs
+      - name: Test the Python SDK
+        run: python -m unittest discover -s tests
         working-directory: eyeguard/packages/python
-      - run: npm ci --ignore-scripts && npm test
+      - name: Test the JavaScript SDK
+        run: npm ci --ignore-scripts && npm test
         working-directory: eyeguard/packages/js
-      - run: npm ci --ignore-scripts && npm test
+      - name: Test the MCP proxy
+        run: npm ci --ignore-scripts && npm test
         working-directory: eyeguard-mcp
