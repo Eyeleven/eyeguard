@@ -6,25 +6,21 @@ Part of the [EyeGuard](https://github.com/Eyeleven/eyeguard) monorepo by [Eyelev
 
 ## Install
 
-From npm (once published):
+Install from [npm](https://www.npmjs.com/package/@eyelevenhq/eyeguard):
 
 ```bash
 npm install @eyelevenhq/eyeguard
 ```
 
-To try the release archive locally:
-
-```bash
-npm install ./eyelevenhq-eyeguard-1.0.0.tgz
-```
-
-To build that archive from the repository root:
+To build a local archive instead, run these commands from the repository root:
 
 ```bash
 npm ci --ignore-scripts --prefix eyeguard/packages/js
 npm run build --prefix eyeguard/packages/js
 npm pack ./eyeguard/packages/js
 ```
+
+In your application, run `npm install /path/to/eyelevenhq-eyeguard-1.0.0.tgz` using the path to the generated archive.
 
 ## Try it locally
 

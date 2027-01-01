@@ -19,7 +19,8 @@ Zero runtime dependencies. One deterministic engine for TypeScript, JavaScript, 
 </p>
 
 <p align="center">
-  Install from the JavaScript and Python source directories below.
+  <a href="https://www.npmjs.com/package/@eyelevenhq/eyeguard">JavaScript and TypeScript on npm</a> ·
+  <a href="#quickstart-python">Install Python from source</a>
 </p>
 
 ---
@@ -66,13 +67,10 @@ Your user's prompt
 ## Quickstart: Node.js / TypeScript
 
 ```bash
-# From the repository root
-npm ci --prefix eyeguard/packages/js
-npm run build --prefix eyeguard/packages/js
-npm pack ./eyeguard/packages/js
-# Install the generated archive in your application:
-# npm install /absolute/path/to/eyelevenhq-eyeguard-1.0.0.tgz
+npm install @eyelevenhq/eyeguard
 ```
+
+The package includes ESM, CommonJS and TypeScript declarations. See the [JavaScript package guide](packages/js/README.md) for a CommonJS example and instructions for building from source.
 
 ### Mask once, inspect, restore
 

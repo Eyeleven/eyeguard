@@ -9,6 +9,7 @@
   <a href="https://eyeguard.dev/">Try the demo</a> ·
   <a href="docs/eyeguard-flow.svg">Static diagram</a> ·
   <a href="https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg">Add to Chrome</a> ·
+  <a href="https://www.npmjs.com/package/@eyelevenhq/eyeguard">JavaScript SDK on npm</a> ·
   <a href="https://ext.eyeleven.com/eyeguard/privacy">Privacy</a> ·
   <a href="https://eyeleven.org/">Eyeleven Open Source</a>
 </p>
@@ -34,22 +35,19 @@
 
 Use **Reveal draft** to check the original privately. **Restore reply** shows the values behind placeholders in a response. See [supported sites and installation from source](eyeguard-extension/README.md).
 
-## Run a local round trip
+## Mask and restore text in Node.js
 
-Use Node.js 22. The SDK and proxy build directly from this repository. Run the following from a terminal:
+Install the [JavaScript and TypeScript SDK](https://www.npmjs.com/package/@eyelevenhq/eyeguard) in your project. It includes TypeScript declarations and has no runtime dependencies.
 
 ```sh
-git clone https://github.com/Eyeleven/eyeguard.git
-cd eyeguard
-npm ci --ignore-scripts --prefix eyeguard/packages/js
-npm run build --prefix eyeguard/packages/js
+npm install @eyelevenhq/eyeguard
 ```
 
-This example uses a fictional reply. It makes no model request.
+Run this example in the same directory with Node.js 18 or newer. It uses a fictional reply and makes no model request.
 
 ```sh
 node --input-type=module <<'JS'
-import { createGuard } from './eyeguard/packages/js/dist/esm/src/index.js';
+import { createGuard } from '@eyelevenhq/eyeguard';
 
 const guard = createGuard({ customTerms: ['Project Cedar'] });
 const { maskedText, vault } = guard.mask('Email alex@example.com about Project Cedar.');
@@ -61,6 +59,8 @@ console.log(guard.restore(reply, vault, { clearAfterRestore: true }));
 // Update for alex@example.com: Project Cedar is ready.
 JS
 ```
+
+For CommonJS, use `const { createGuard } = require('@eyelevenhq/eyeguard');`.
 
 For Python 3.9+, activate a virtual environment and run `python3 -m pip install ./eyeguard/packages/python` from the repository root. See the [SDK guide](eyeguard/README.md) for Python examples, custom patterns and vault handling.
 
@@ -121,9 +121,13 @@ Remove the direct entry if you want all calls to that server to pass through the
 | [eyeguard-pages](eyeguard-pages/) | Standalone playground and build instructions |
 | [sites/eyeguard.dev](sites/eyeguard.dev/) | Website export with links to the public domains |
 
-After installing the dependencies above, run the checks from the repository root:
+To test the source with Node.js 22 and Python 3.9+, clone the repository and install the development dependencies:
 
 ```sh
+git clone https://github.com/Eyeleven/eyeguard.git
+cd eyeguard
+npm ci --ignore-scripts --prefix eyeguard/packages/js
+npm ci --ignore-scripts --prefix eyeguard-mcp
 node --test test/*.test.cjs
 npm test --prefix eyeguard/packages/js
 npm test --prefix eyeguard-mcp
