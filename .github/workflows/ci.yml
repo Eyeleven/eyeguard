@@ -1,0 +1,24 @@
+name: Check EyeGuard
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test test/*.test.cjs
+      - run: python -m unittest discover -s tests
+        working-directory: eyeguard/packages/python
+      - run: npm ci --ignore-scripts && npm test
+        working-directory: eyeguard/packages/js
+      - run: npm ci --ignore-scripts && npm test
+        working-directory: eyeguard-mcp

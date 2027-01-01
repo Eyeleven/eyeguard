@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eyeleven-eyeguard"
+version = "1.0.0"
+description = "Sub-millisecond PII masking, secret scanning, and prompt-injection guardrails for AI agents. Zero runtime dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Eyeleven Inc." }]
+keywords = [
+  "eyeguard",
+  "pii",
+  "redaction",
+  "masking",
+  "privacy",
+  "secrets",
+  "secret-scanning",
+  "prompt-injection",
+  "jailbreak",
+  "llm",
+  "ai-agents",
+  "guardrails",
+  "openai",
+  "anthropic",
+  "langchain",
+  "zero-dependencies",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Security",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://eyeleven.com"
+Repository = "https://github.com/Eyeleven/eyeguard"
+Issues = "https://github.com/Eyeleven/eyeguard/issues"
+Source = "https://github.com/Eyeleven/eyeguard/tree/main/eyeguard/packages/python"
+
+[tool.setuptools]
+packages = ["eyeleven_eyeguard"]
+
+[tool.setuptools.package-data]
+eyeleven_eyeguard = ["py.typed"]

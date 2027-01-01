@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eyeguard.dev/sitemap.xml

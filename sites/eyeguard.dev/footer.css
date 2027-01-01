@@ -1,0 +1,35 @@
+/* Shared across the Studio shell and all nine product sites. */
+body{font:16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.016em}
+main .hero h1{font-size:clamp(50px,6vw,86px);font-weight:630;letter-spacing:-.062em;line-height:1.02;margin:24px 0 22px -.05em}
+main .hero :is(.intro,.copy)>p{font-size:clamp(17px,1.45vw,21px);max-width:485px;letter-spacing:-.02em;width:93%;line-height:1.55}
+@media(max-width:985px){
+  main .hero h1{font-size:6.25vw}
+  main .hero :is(.intro,.copy)>p{font-size:17px;width:100%}
+}
+@media(max-width:740px){
+  main .hero h1{font-size:clamp(42px,12.2vw,72px);letter-spacing:-.058em;margin:19px 0 16px}
+  main .hero :is(.intro,.copy)>p{font-size:clamp(16px,3.8vw,19px);text-wrap:balance;margin:auto}
+  .hero>.copy{width:100%;text-align:center}
+  .hero>.copy .badge{margin:auto}
+  .hero>.copy :is(.actions,.trust){justify-content:center}
+}
+@media(max-width:349px){
+  main .hero h1{font-size:12vw}
+}
+
+/* One footer for Studio and the bundled products. */
+footer{border-top:1px solid var(--rule);background:var(--bg)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:39px;width:min(86%,1232px);margin-inline:auto}
+footer nav{display:flex;align-items:center;gap:32px;font:520 14px/1.55 Inter,Arial,sans-serif;color:var(--text);letter-spacing:-.016em}
+footer .wrap nav a{display:flex;align-items:center;min-height:44px;padding-block:0}
+footer nav a:hover{text-decoration:underline;text-underline-offset:6px;color:var(--ink)}
+footer .wrap>small{font:400 13px/1.55 Inter,Arial,sans-serif;letter-spacing:-.01em;color:var(--muted,var(--text));text-transform:none}
+footer .wrap .brand{min-height:46px}
+footer .wrap nav{flex-wrap:wrap;justify-content:center;row-gap:0}
+@media(max-width:985px){footer .wrap nav{column-gap:16px}}
+@media(max-width:1180px){footer .wrap{width:89%}}
+@media(max-width:985px){footer .wrap{width:90%}}
+@media(max-width:740px){
+  footer .wrap{width:min(89%,570px);flex-direction:column;gap:12px;padding-block:30px}
+  footer .wrap nav{column-gap:clamp(9px,3vw,20px)}
+}

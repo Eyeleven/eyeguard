@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EyeGuard MCP — Secure your MCP servers</title>
+  <meta name="description" content="EyeGuard MCP blocks sensitive file access, filters prompt injections, and masks secrets before they reach your AI agent.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#ffffff">
+  <script src="theme.js"></script>
+  <meta property="og:title" content="EyeGuard MCP — Secure your MCP servers">
+  <meta property="og:description" content="EyeGuard MCP blocks sensitive file access, filters prompt injections, and masks secrets before they reach your AI agent.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EyeGuard by Eyeleven">
+  <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="assets/site.webmanifest">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="header.css">
+  <script src="assets/examples.js" defer></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="overview" class="mcp">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">
+  <img class="day" width="174" height="47" src="assets/EyeGuard-Compact-Ink.svg" alt="EyeGuard by eyeleven">
+  <img class="night" width="174" height="47" src="assets/EyeGuard-Compact-Dark.svg" alt="EyeGuard by eyeleven"></a>
+  <nav id="nav" class="main-links" aria-label="Main"><details class="switch"><summary>MCP<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div><a href="index.html">Overview</a><a href="extension.html" >EyeGuard Extension</a><a href="mcp.html" aria-current="page">EyeGuard MCP<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg></a><a href="sdk.html" >EyeGuard SDK</a></div></details><a href="#features">How it works</a><a href="#demo">Playground</a><a href="#start">Quickstart</a><a href="#faq">FAQ</a><a class="btn dark" href="eyeguard-mcp.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download source</span></a></nav>
+  <div class="bar-actions">
+    <button class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark theme" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    <a class="btn dark" href="eyeguard-mcp.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download source</span></a>
+    <button class="mobile" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+  <section class="wrap hero">
+    <div class="copy">
+      <div class="badge"><i></i>Open source <b>·</b> MIT License</div>
+      <h1>Secure your<br>MCP servers<span>.</span></h1>
+      <p>EyeGuard MCP blocks sensitive file access, filters prompt injections, and masks secrets before they reach your AI agent.</p>
+      <div class="actions"><a class="btn primary" href="#start">Get started <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="btn outline" href="#demo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 6 18.5Z"/></svg>Try demo</a></div>
+      <div class="trust"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 6 4.3 9 8.5 11 4.2-2 8.5-5 8.5-11V5.5z M8.5 12l2.5 2.5 4.5-5"/></svg>Zero telemetry</span><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>Zero runtime dependencies</span></div>
+    </div>
+    <div class="art" aria-hidden="true"><div class="grid"></div>
+  <svg class="circuit traces" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="fade">
+      <stop stop-opacity="0"/><stop offset=".16" stop-color="#73797b"/><stop offset=".84" stop-color="#73797b"/><stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <g id="wires" stroke="url(#fade)" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M0 164h67l87 40h60m-214 5h55l64 29h97M0 230h43l60 28h108M0 296h94l76-35h23M0 390h45l131-62h43M0 409h55l130-61h27M0 435h60l90-42h72M0 464h74l74-35h78l39-19"/>
+    </g>
+    <g id="nodes">
+      <path d="M192 299h-27l-51 24H75m118-15h-22l-67 32m128-201-72-34h-45m143 24-79-37V66" stroke="#b0b6b7" stroke-width="1.2"/>
+      <path d="m242 437-93 45H93m85-171H67m165-164-72-34" stroke="#909795" stroke-dasharray="3 5"/>
+      <g stroke="#717979" fill="#fff" stroke-width="1.3">
+        <circle cx="115" cy="105" r="3"/><circle cx="104" cy="340" r="3"/>
+        <circle cx="93" cy="482" r="3"/><circle cx="150" cy="393" r="3"/>
+      </g>
+      <path fill="#222" d="M72 320h6v6h-6zm104-257h6v6h-6zm-60 172h6v6h-6z"/>
+      <path stroke="#767e7e" d="M52 131h12m-6-6v12m59 284h12m-6-6v12m119 72h12m-6-6v12"/>
+    </g>
+    <g id="traces"><use href="#wires" opacity=".48"/><use href="#nodes"/></g>
+  </defs>
+  <use href="#traces"/><use href="#traces" transform="translate(800 594) scale(-1 -1)"/>
+  <g class="packets">
+    <path pathLength="100" d="M0 209h55l64 29h97"/>
+    <path pathLength="100" d="M0 296h94l76-35h23"/>
+    <path pathLength="100" d="M0 435h60l90-42h72"/>
+    <g transform="translate(800 594) scale(-1 -1)">
+      <path pathLength="100" d="M222 393H150l-90 42H0"/>
+      <path pathLength="100" d="M219 328h-43L45 390H0"/>
+      <path pathLength="100" d="M216 238h-97l-64-29H0"/>
+    </g>
+  </g>
+  <path d="M305 114v-14l-54-25V41m29 76V96l-48-22v-7m245 422v18l51 24v41m-30-92v23l47 22v21" stroke="#bcc0c1"/>
+  <path d="M295 75h12m-6-6v12m181-26h12m-6-6v12m87 172h12m-6-6v12M206 536h12m-6-6v12m410-335h12m-6-6v12" stroke="#8f9595"/>
+  <path d="M243 47l-53 25m295 449 57 26M377 61v55m35 388v48" stroke="#989d9d" stroke-dasharray="3 5"/>
+</svg>
+
+  <div class="chip" aria-hidden="true"></div>
+</div>
+<button type="button" class="motion" hidden aria-label="Pause animations" title="Pause animations"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5.5a1.5 1.5 0 0 1 2.25-1.3l11 6.5a1.5 1.5 0 0 1 0 2.6l-11 6.5A1.5 1.5 0 0 1 6 18.5Z"/></svg></button>
+  </section>
+  <div class="integrations"><div class="wrap logos"><small>Works with</small>
+  <span class="claude"><img width="30" height="30" src="assets/claude.svg" alt="">Claude</span><span class="cursor"><img width="30" height="30" src="assets/cursor.svg" alt="">Cursor</span><span class="windsurf"><img width="30" height="30" src="assets/windsurf.svg" alt="">Windsurf</span><span class="cline"><img width="30" height="30" src="assets/cline.svg" alt="">Cline</span><span class="zed"><img width="30" height="30" src="assets/zed.svg" alt="">Zed</span>
+</div></div>
+  <section class="wrap section" id="features"><small>How it works</small><h2>Between your agent and its tools.</h2>
+    <div class="features"><article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 6 4.3 9 8.5 11 4.2-2 8.5-5 8.5-11V5.5z M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Check tool requests</h3><p>Stop calls targeting sensitive paths like .env or ~/.ssh before the server receives them. Set an allowlist for the tools your agent needs.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v2l-7 8v5l-4 2v-7L3 6z"/></svg><h3>Filter tool responses</h3><p>Scan returned text for hidden instructions and common prompt injections. Flag suspicious passages and replace detected secrets with placeholders.</p></article><article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg><h3>Set your policy</h3><p>Choose mask, block, or warn mode. Add paths, commands, and private terms in JSON or YAML. Enable a local audit log when you need it.</p></article></div>
+  </section>
+  <section id="demo"><div class="wrap section"><small>Playground</small><h2>What gets through?</h2><p>Compare three policy modes using recorded examples from EyeGuard MCP. These examples use synthetic data and never open files.</p>
+    <div class="demo"><div class="choices" role="group" aria-label="Example"><button type="button" aria-pressed="true">Sensitive file</button><button type="button" aria-pressed="false">Personal data</button><button type="button" aria-pressed="false">Prompt injection</button></div>
+      <div class="comparison">
+    <div class="pane">
+      <label id="input-label">Tool request</label><pre id="input"></pre>
+      <div class="matches" role="group" aria-label="Highlight a type in both panels"></div>
+    </div>
+    <div class="flow" aria-hidden="true">
+      <div class="route"><div class="channel"><i></i></div><div class="gate"></div><div class="channel outbound"><i></i></div></div>
+      <span class="verdict"></span>
+    </div>
+    <div class="pane"><label id="result-label">Proxy output</label><pre id="output" aria-live="polite"></pre></div>
+  </div>
+      <div class="demo-foot"><div class="choices" role="group" aria-label="Policy mode"><button type="button" aria-pressed="true">Mask</button><button type="button" aria-pressed="false">Block</button><button type="button" aria-pressed="false">Warn</button></div><span id="note" role="status"></span></div></div>
+  </div></section>
+  <section class="wrap section split" id="start">
+    <div><small>Quickstart</small><h2>Run it locally.</h2><p>Download and extract the source. From the eyeguard-mcp folder, build with Node.js 18+ and npm. Then run the included mock server or wrap a local server.</p><a class="btn dark" href="eyeguard-mcp.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span>Download source</span></a>
+    </div>
+    <div class="terminal">
+      <div class="toolbar"><div class="choices" role="group" aria-label="Setup example"><button type="button" aria-pressed="true">Mock server</button><button type="button" aria-pressed="false">Filesystem</button></div>
+      <button id="copy" aria-label="Copy commands"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h11v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div>
+      <pre><code id="commands"></code></pre><p id="setup-note"></p>
+    </div>
+  </section>
+  <section class="wrap section split" id="faq"><div><small>FAQ</small><h2>Common questions.</h2></div>
+  <div><details><summary>Which MCP servers can I use?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>EyeGuard MCP wraps a local process that speaks newline-delimited JSON-RPC over stdio. It checks tools/call and resources/read. HTTP servers and other methods are outside this filter.</p></details><details><summary>What does each policy mode cover?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Mask and block apply path, command, and tool rules to requests. Mask replaces detected sensitive values in successful results. Block rejects flagged results. Warn reports matches and passes the data through unchanged. Request text, errors, and server diagnostics can still expose secrets.</p></details><details><summary>Does the proxy store data?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>Audit logging is off by default. With --audit, events include a timestamp, tool name, action, and matched rule. Review tool names and your server’s own logs before enabling recording.</p></details><details><summary>Does this sandbox my tools?<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Path rules match text and can miss symlinks or disguised paths. Filters can miss unfamiliar instructions and binary content. Limit each server’s filesystem access and process permissions separately.</p></details></div>
+</section></main>
+<footer>
+  <div class="wrap footer-links">
+    <div><a class="brand" href="index.html">
+  <img class="day" width="174" height="47" src="assets/EyeGuard-Compact-Ink.svg" alt="EyeGuard by eyeleven">
+  <img class="night" width="174" height="47" src="assets/EyeGuard-Compact-Dark.svg" alt="EyeGuard by eyeleven"></a><p>Local privacy tools for AI chats, agents, and apps.</p></div>
+    <div class="related"><h3>Products</h3><a href="extension.html">EyeGuard Extension</a><a href="mcp.html">EyeGuard MCP</a><a href="sdk.html">EyeGuard SDK</a></div>
+    <div><h3>Resources</h3><a href="index.html#demo">Playground</a><a href="mcp.html#start">MCP quickstart</a><a href="sdk.html#start">SDK quickstart</a></div>
+    <div><h3>Eyeleven</h3><a href="https://eyeleven.com" target="_blank" rel="noopener noreferrer">Eyeleven OS <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://ext.eyeleven.com/eyeguard/privacy" target="_blank" rel="noopener noreferrer">Extension privacy policy</a><a href="https://www.youtube.com/@eyelevenhq" target="_blank" rel="noopener noreferrer">YouTube <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </div>
+  <div class="wrap end"><span>© 2026 Eyeleven Inc.</span><a href="#overview">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+</footer>
+</body></html>

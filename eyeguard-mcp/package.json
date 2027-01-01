@@ -1,0 +1,67 @@
+{
+  "name": "@eyelevenhq/eyeguard-mcp",
+  "version": "1.0.0",
+  "description": "Local security proxy for Model Context Protocol servers: blocks sensitive files, strips prompt injections, and masks PII/secrets before tool output reaches an LLM.",
+  "license": "MIT",
+  "author": "Eyeleven Inc.",
+  "homepage": "https://eyeleven.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Eyeleven/eyeguard.git",
+    "directory": "eyeguard-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Eyeleven/eyeguard/issues"
+  },
+  "keywords": [
+    "eyeguard",
+    "mcp",
+    "model-context-protocol",
+    "security-proxy",
+    "prompt-injection",
+    "pii",
+    "secret-scanning",
+    "claude",
+    "cursor",
+    "windsurf",
+    "cline",
+    "ai-agents",
+    "guardrails",
+    "zero-telemetry"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "eyeguard-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/tests/proxy.test.js",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  }
+}

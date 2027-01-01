@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-test/
+*.tsbuildinfo
+
+# Package artifacts
+*.tgz
+*.whl
+
+# Local policy, audit logs, environment files
+.audit/
+.env*
+.npmrc
+.pypirc
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log

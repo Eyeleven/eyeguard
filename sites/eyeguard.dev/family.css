@@ -1,0 +1,19 @@
+.studio-family{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;
+  gap:5%;border:1px solid var(--rule);border-radius:22px;padding:clamp(28px,4vw,60px);
+  background:linear-gradient(120deg,var(--bg),color-mix(in srgb,var(--accent) 7%,var(--bg)));margin-bottom:clamp(56px,7vw,102px)
+}
+.studio-family small{font:550 12px Geist,monospace;color:var(--text);letter-spacing:.07em;text-transform:uppercase}
+.studio-family h2{font-weight:635;font-size:clamp(30px,3vw,43px);margin:14px 0}
+.studio-family .actions{flex-wrap:wrap;gap:12px 20px;justify-content:start;margin-top:22px}
+.studio-family .browse-family{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:560}
+.browse-family:hover{text-decoration:underline;text-underline-offset:5px}
+.family-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;isolation:isolate;padding-inline:4%}
+.family-art img{display:block;justify-self:center;width:155%;height:auto;filter:drop-shadow(0 10px 7px #10141824)}
+.family-art img:nth-child(2){width:172%;z-index:1;transform:translateY(18%)}
+.family-art img:last-child{width:140%}
+@media(max-width:740px){
+  .studio-family{display:flex;flex-direction:column-reverse;gap:30px;padding:28px 22px}
+  .studio-family .actions{gap:4px 17px}
+  .family-art{width:92%;max-width:340px}
+}

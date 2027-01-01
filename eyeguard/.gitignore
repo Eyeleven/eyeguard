@@ -1,0 +1,35 @@
+# Dependencies
+.claude/
+.env*
+.npmrc
+.pypirc
+node_modules/
+
+# JavaScript build output
+dist/
+.test-dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs and local artifacts
+*.log
+*.tgz
+*.whl

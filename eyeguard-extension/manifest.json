@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "EyeGuard | AI Data Leak Blocker & PII Masker",
+  "short_name": "EyeGuard",
+  "version": "1.2.1",
+  "description": "Local PII masker for 15 AI platforms. Spot and mask API keys, client names and personal data before you send a prompt.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*", "https://chat.deepseek.com/*", "https://grok.com/*",
+    "https://chat.mistral.ai/*", "https://copilot.microsoft.com/*",
+    "https://aistudio.google.com/*", "https://www.google.com/*", "https://notebooklm.google.com/*",
+    "https://notebook.google.com/*", "https://chat.qwen.ai/*", "https://poe.com/*", "https://openrouter.ai/*",
+    "https://app.eyenigma.app/*", "https://eyenigma.app/*"
+  ],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_icon": {"16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png"}},
+  "icons": {"16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png"},
+  "content_scripts": [{
+    "matches": [
+      "https://chatgpt.com/*", "https://claude.ai/*", "https://gemini.google.com/*",
+      "https://www.perplexity.ai/*", "https://chat.deepseek.com/*", "https://grok.com/*",
+      "https://chat.mistral.ai/*", "https://copilot.microsoft.com/*",
+      "https://aistudio.google.com/*", "https://www.google.com/search*", "https://www.google.com/aimode*",
+      "https://notebooklm.google.com/*", "https://notebook.google.com/*",
+      "https://chat.qwen.ai/*", "https://poe.com/*",
+      "https://openrouter.ai/*", "https://app.eyenigma.app/*", "https://eyenigma.app/*"
+    ],
+    "js": ["rules.js", "platforms.js", "content.js"],
+    "css": ["content.css"],
+    "run_at": "document_idle"
+  }],
+  "content_security_policy": {"extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"}
+}
