@@ -6,16 +6,42 @@ Part of the [EyeGuard](https://github.com/Eyeleven/eyeguard) monorepo by [Eyelev
 
 ## Install
 
+Install from [npm](https://www.npmjs.com/package/@eyelevenhq/eyeguard):
+
 ```bash
-# From the repository root
-npm ci --prefix eyeguard/packages/js
-npm run build --prefix eyeguard/packages/js
-npm pack ./eyeguard/packages/js
-# Install the generated archive in your application:
-# npm install /absolute/path/to/eyelevenhq-eyeguard-1.0.0.tgz
+npm install @eyelevenhq/eyeguard
 ```
 
-## Quickstart
+To build a local archive instead, run these commands from the repository root:
+
+```bash
+npm ci --ignore-scripts --prefix eyeguard/packages/js
+npm run build --prefix eyeguard/packages/js
+npm pack ./eyeguard/packages/js
+```
+
+In your application, run `npm install /path/to/eyelevenhq-eyeguard-1.0.0.tgz` using the path to the generated archive.
+
+## Try it locally
+
+Save this example as `demo.mjs` and run `node demo.mjs`. It uses fictional data and needs no API key.
+
+```js
+import { createGuard } from "@eyelevenhq/eyeguard";
+
+const guard = createGuard({ customTerms: ["Project Cedar"] });
+const { maskedText, vault } = guard.mask("Email alex@example.com about Project Cedar.");
+console.log(maskedText); // Email [EMAIL_1] about [CLIENT_1].
+console.log(guard.restore("Reply to [EMAIL_1] about [CLIENT_1].", vault));
+// Reply to alex@example.com about Project Cedar.
+vault.clear();
+```
+
+For CommonJS, use `const { createGuard } = require("@eyelevenhq/eyeguard");`.
+
+## Use with a model
+
+The following example uses the optional `openai` package and a configured API key. Running it sends the masked prompt to OpenAI.
 
 ```ts
 import OpenAI from "openai";

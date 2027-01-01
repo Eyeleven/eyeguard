@@ -6,9 +6,18 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@eyelevenhq/eyeguard"><img alt="EyeGuard JavaScript SDK version on npm" src="https://img.shields.io/npm/v/@eyelevenhq/eyeguard?logo=npm&amp;logoColor=white&amp;color=CB3837" /></a>
+</p>
+
+```sh
+npm install @eyelevenhq/eyeguard
+```
+
+<p align="center">
   <a href="https://eyeguard.dev/">Try the demo</a> ·
   <a href="docs/eyeguard-flow.svg">Static diagram</a> ·
   <a href="https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg">Add to Chrome</a> ·
+  <a href="#mask-and-restore-text-in-nodejs">Node.js example</a> ·
   <a href="https://eyeleven.com/legal/eyeguard/extension-privacy">Extension privacy</a> ·
   <a href="https://eyeleven.com/legal/eyeguard">All policies</a> ·
   <a href="https://eyeleven.org/">Eyeleven Open Source</a>
@@ -37,22 +46,19 @@ Use **Reveal draft** to check the original privately. **Restore reply** shows th
 
 ![EyeGuard dashboard with two masked items and a private preview of a fictional reply](docs/eyeguard-dashboard.png)
 
-## Run a local round trip
+## Mask and restore text in Node.js
 
-Use Node.js 22. The SDK and proxy build directly from this repository. Run the following from a terminal:
+Install the [JavaScript and TypeScript SDK](https://www.npmjs.com/package/@eyelevenhq/eyeguard) in your project. It includes TypeScript declarations and has no runtime dependencies.
 
 ```sh
-git clone https://github.com/Eyeleven/eyeguard.git
-cd eyeguard
-npm ci --ignore-scripts --prefix eyeguard/packages/js
-npm run build --prefix eyeguard/packages/js
+npm install @eyelevenhq/eyeguard
 ```
 
-This example uses a fictional reply. It makes no model request.
+Run this example in the same directory with Node.js 18 or newer. It uses a fictional reply and makes no model request.
 
 ```sh
 node --input-type=module <<'JS'
-import { createGuard } from './eyeguard/packages/js/dist/esm/src/index.js';
+import { createGuard } from '@eyelevenhq/eyeguard';
 
 const guard = createGuard({ customTerms: ['Project Cedar'] });
 const { maskedText, vault } = guard.mask('Email alex@example.com about Project Cedar.');
@@ -64,6 +70,8 @@ console.log(guard.restore(reply, vault, { clearAfterRestore: true }));
 // Update for alex@example.com: Project Cedar is ready.
 JS
 ```
+
+For CommonJS, use `const { createGuard } = require('@eyelevenhq/eyeguard');`.
 
 For Python 3.9+, activate a virtual environment and run `python3 -m pip install ./eyeguard/packages/python` from the repository root. See the [SDK guide](eyeguard/README.md) for Python examples, custom patterns and vault handling.
 
@@ -124,9 +132,13 @@ Remove the direct entry if you want all calls to that server to pass through the
 | [eyeguard-pages](eyeguard-pages/) | Standalone playground and build instructions |
 | [sites/eyeguard.dev](sites/eyeguard.dev/) | Website export with links to the public domains |
 
-After installing the dependencies above, run the checks from the repository root:
+To test the source with Node.js 22 and Python 3.9+, clone the repository and install the development dependencies:
 
 ```sh
+git clone https://github.com/Eyeleven/eyeguard.git
+cd eyeguard
+npm ci --ignore-scripts --prefix eyeguard/packages/js
+npm ci --ignore-scripts --prefix eyeguard-mcp
 node --test test/*.test.cjs
 npm test --prefix eyeguard/packages/js
 npm test --prefix eyeguard-mcp
@@ -141,7 +153,13 @@ python3 -m http.server 4186 --bind 127.0.0.1 --directory eyeguard-pages/public
 
 ## License and attribution
 
-Eyeleven’s original source code and documentation, including the browser extension, are available under the [MIT License](LICENSE). The license grants no trademark rights. Eyeleven and EyeGuard names, logos and brand artwork are reserved. Third-party fonts, icons and other assets retain their respective licenses and notices in the asset directories. See [security reporting](SECURITY.md) and [contributing](CONTRIBUTING.md).
+**Source code and documentation.** The [MIT License](LICENSE) covers Eyeleven’s original code and documentation in this repository, including the [browser extension source](eyeguard-extension/LICENSE), SDKs and MCP proxy. You may use, modify and distribute that code, including commercially. Keep the copyright and permission notices in all copies or substantial portions.
+
+**Extension agreement.** The [EyeGuard extension agreement](https://eyeleven.com/legal/eyeguard/extension-license) refers to a “proprietary extension.” Section 1 states that separate open-source licenses govern the code they cover. The agreement adds no restrictions to the MIT-licensed source in this repository.
+
+**Branding and third-party assets.** The MIT License grants no trademark rights. Eyeleven reserves the Eyeleven and EyeGuard names, logos and brand artwork. Third-party fonts, icons and other assets retain their respective licenses and notices in the asset directories.
+
+See [security reporting](SECURITY.md) and [contributing](CONTRIBUTING.md).
 
 <p align="center">
   <a href="https://eyeleven.studio/"><img src="docs/eyeleven-studio.png" width="300" alt="Built by Eyeleven Studio. Powered by Eyeleven." /></a>
