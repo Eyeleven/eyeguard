@@ -1,6 +1,8 @@
 # EyeGuard privacy policy
 
-EyeGuard | AI Data Leak Blocker & PII Masker (version 1.2.1) is offered by Eyeleven Inc. It has no account, telemetry, remote code, third-party ads, or automatic network requests. It runs only on the supported AI chat routes and exact hostnames listed below, after a local route check. Ordinary Google Search, account pages and unrelated routes stay inactive. The optional EyeNigma and Eyeleven links open normal web pages only if you click them; EyeGuard does not attach any draft, reply, or audit data to the links.
+[Extension privacy notice](https://eyeleven.com/legal/eyeguard/extension-privacy) · [Data deletion](https://eyeleven.com/legal/eyeguard/deletion)
+
+EyeGuard | AI Data Leak Blocker & PII Masker (version 1.2.2) is offered by Eyeleven Inc. It has no account, telemetry, remote code, third-party ads, or automatic network requests. It runs only on the supported AI chat routes and exact hostnames listed below, after a local route check. Ordinary Google Search, account pages and unrelated routes stay inactive. Links to EyeNigma, Eyeleven and GitHub open only when clicked. EyeGuard does not attach any draft, reply, or audit data to the links.
 
 ## Supported hosts and routes
 

@@ -18,7 +18,8 @@ npm install @eyelevenhq/eyeguard
   <a href="docs/eyeguard-flow.svg">Static diagram</a> ·
   <a href="https://chromewebstore.google.com/detail/eyeguard-ai-data-leak-blo/lihcedkdmgcjbijcignhknhbnejhfnfg">Add to Chrome</a> ·
   <a href="#mask-and-restore-text-in-nodejs">Node.js example</a> ·
-  <a href="https://ext.eyeleven.com/eyeguard/privacy">Privacy</a> ·
+  <a href="https://eyeleven.com/legal/eyeguard/extension-privacy">Extension privacy</a> ·
+  <a href="https://eyeleven.com/legal/eyeguard">All policies</a> ·
   <a href="https://eyeleven.org/">Eyeleven Open Source</a>
 </p>
 
@@ -42,6 +43,8 @@ npm install @eyelevenhq/eyeguard
 3. Click **Mask Now** or press **Alt+M** (**Option+M** on Mac). Check that both values were replaced. The extension adds a random suffix to the labels shown in the diagram, for example `[EMAIL_1_79be53ac912af040]` and `[CLIENT_1_79be53ac912af040]`. The extension leaves sending to you.
 
 Use **Reveal draft** to check the original privately. **Restore reply** shows the values behind placeholders in a response. See [supported sites and installation from source](eyeguard-extension/README.md).
+
+![EyeGuard dashboard with two masked items and a private preview of a fictional reply](docs/eyeguard-dashboard.png)
 
 ## Mask and restore text in Node.js
 
@@ -115,7 +118,7 @@ In Claude Desktop or Cursor, adapt this entry for an existing Node.js MCP server
 }
 ```
 
-Remove the direct entry if you want all calls to that server to pass through the proxy. The child process retains its own file and network permissions. Limit them separately. See [client setup, policy and limitations](eyeguard-mcp/README.md).
+Remove the direct entry if you want all calls to that server to pass through the proxy. The child process retains its own file and network permissions. Limit them separately. See [client setup, policy and limitations](eyeguard-mcp/README.md) and the [deployment notice](https://eyeleven.com/legal/eyeguard/mcp).
 
 ## Explore and verify
 
@@ -123,8 +126,8 @@ Remove the direct entry if you want all calls to that server to pass through the
 
 | Directory | Contents |
 | --- | --- |
-| [eyeguard-extension](eyeguard-extension/) | Manifest V3 extension, dashboard and privacy details |
-| [eyeguard/packages](eyeguard/packages/) | SDK implementations, tests and benchmarks |
+| [eyeguard-extension](eyeguard-extension/) | Manifest V3 extension 1.2.2, dashboard and privacy details |
+| [eyeguard/packages](eyeguard/packages/) | SDK implementations, tests, benchmarks and [integration notice](https://eyeleven.com/legal/eyeguard/sdk) |
 | [eyeguard-mcp](eyeguard-mcp/) | Proxy, policy configuration and tests |
 | [eyeguard-pages](eyeguard-pages/) | Standalone playground and build instructions |
 | [sites/eyeguard.dev](sites/eyeguard.dev/) | Website export with links to the public domains |

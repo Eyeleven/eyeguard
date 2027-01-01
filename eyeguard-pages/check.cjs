@@ -198,7 +198,7 @@ async function checkPage(browser, product) {
     assert.equal(await text('#note'),'2 possible matches');
     const links = await page.$$eval('a[target="_blank"]', links => links.map(a => a.href));
     assert.equal(links.filter(url => url.endsWith('/lihcedkdmgcjbijcignhknhbnejhfnfg')).length,4);
-    assert(links.includes('https://ext.eyeleven.com/eyeguard/privacy'));
+    assert(links.includes('https://eyeleven.com/legal/eyeguard/extension-privacy'));
     assert(links.includes('https://www.youtube.com/watch?v=0IFVBjFWLGQ'));
     assert(links.includes('https://www.youtube.com/watch?v=HhbrgjdRTdc'));
   } else if (sdk) {

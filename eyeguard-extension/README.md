@@ -1,6 +1,10 @@
 # EyeGuard | AI Data Leak Blocker & PII Masker
 
-A zero-dependency Manifest V3 extension by Eyeleven Inc. Version 1.2.1. No build step, account, server or remote code.
+A Manifest V3 extension by Eyeleven Inc. Version 1.2.2. No build step, account, server or remote code.
+
+[Privacy](https://eyeleven.com/legal/eyeguard/extension-privacy) · [Data deletion](https://eyeleven.com/legal/eyeguard/deletion) · [Extension terms](https://eyeleven.com/legal/eyeguard/extension-license)
+
+The [MIT license](LICENSE) governs the source code in this directory. EyeGuard artwork and marks are reserved by Eyeleven. The bundled [Inter](icons/inter-OFL.txt) and [Geist Mono](icons/geistmono-OFL.txt) fonts retain their SIL Open Font Licenses.
 
 ## Install and use
 
@@ -51,6 +55,6 @@ Mappings are scoped to the loaded tab, retained up to 30 minutes and never store
 ## Release verification and Chrome Web Store submission
 
 - Verify each supported site and route with synthetic data: focus a prompt, mask with the badge and keyboard, check multiline text and undo, check the draft remains unsent, and verify reply handling wherever the site echoes placeholders. Check that unrelated routes stay inactive, including ordinary Google Search and account pages. Check CTA behavior, blocked permissions, toggles, list removal, reload/expiration, and that the audit contains no originals.
-- Inspect the popup and site frames with Chrome DevTools. The extension should not initiate network requests. The user-clicked EyeNigma and Eyeleven links open normal websites only when clicked. Check that originals are absent from extension storage and restored text never appears in the host DOM.
-- Before submitting, confirm listing title availability and current Chrome Web Store requirements. Publish the actual privacy policy at a public HTTPS URL controlled by Eyeleven and use it in the listing. Supply screenshots with synthetic data and explain the `storage` permission, the exact 17-host scope, route gating and persistent blocklist terms. Disclose on-device processing accurately. Do not claim automatic blocking or a guaranteed absence of leaks.
+- Inspect the popup and site frames with Chrome DevTools. The extension should not initiate network requests. EyeNigma, Eyeleven and GitHub links open only when clicked. Check that originals are absent from extension storage and restored text never appears in the host DOM.
+- Before submitting, confirm listing title availability and current Chrome Web Store requirements. Verify the [extension privacy notice](https://eyeleven.com/legal/eyeguard/extension-privacy) and use its URL in the listing. Supply screenshots with synthetic data and explain the `storage` permission, the exact 17-host scope, route gating and persistent blocklist terms. Disclose on-device processing accurately. Do not claim automatic blocking or a guaranteed absence of leaks.
 - ZIP the contents of this folder with `manifest.json` at the archive root. Upload through the Chrome Web Store Developer Dashboard after review. This project does not upload or submit the package automatically.
