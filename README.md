@@ -150,7 +150,13 @@ python3 -m http.server 4186 --bind 127.0.0.1 --directory eyeguard-pages/public
 
 ## License and attribution
 
-Eyeleven’s original source code and documentation, including the browser extension, are available under the [MIT License](LICENSE). The license grants no trademark rights. Eyeleven and EyeGuard names, logos and brand artwork are reserved. Third-party fonts, icons and other assets retain their respective licenses and notices in the asset directories. See [security reporting](SECURITY.md) and [contributing](CONTRIBUTING.md).
+**Source code and documentation.** The [MIT License](LICENSE) covers Eyeleven’s original code and documentation in this repository, including the [browser extension source](eyeguard-extension/LICENSE), SDKs and MCP proxy. You may use, modify and distribute that code, including commercially. Keep the copyright and permission notices in all copies or substantial portions.
+
+**Extension agreement.** The [EyeGuard extension agreement](https://eyeleven.com/legal/eyeguard/extension-license) refers to a “proprietary extension.” Section 1 states that separate open-source licenses govern the code they cover. The agreement adds no restrictions to the MIT-licensed source in this repository.
+
+**Branding and third-party assets.** The MIT License grants no trademark rights. Eyeleven reserves the Eyeleven and EyeGuard names, logos and brand artwork. Third-party fonts, icons and other assets retain their respective licenses and notices in the asset directories.
+
+See [security reporting](SECURITY.md) and [contributing](CONTRIBUTING.md).
 
 <p align="center">
   <a href="https://eyeleven.studio/"><img src="docs/eyeleven-studio.png" width="300" alt="Built by Eyeleven Studio. Powered by Eyeleven." /></a>
